@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20201e"><meta name="description" content="Kiya Pehnay — your personal AI fashion stylist">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Kiya Pehnay</title>
+</head>
+<body>
+<header class="hero">
+ <div class="eyebrow">YOUR PERSONAL AI STYLIST</div>
+ <h1>KIYA PEHNAY<span>.</span></h1>
+ <p>Your wardrobe. Your style. Your rules.</p>
+ <div class="pills"><span>MEN'S FASHION</span><span>DIGITAL WARDROBE</span></div>
+</header>
+<main>
+ <section class="stats">
+  <article><b id="itemCount">0</b><small>Clothing items</small></article>
+  <article><b id="outfitCount">0</b><small>Outfits created</small></article>
+  <article><b id="favCount">0</b><small>Favorites</small></article>
+ </section>
+ <nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-view="wardrobe">Wardrobe</button>
+  <button class="tab" data-view="outfits">AI Outfits</button>
+  <button class="tab" data-view="profile">My Profile</button>
+ </nav>
+ <section id="wardrobe" class="view">
+  <div class="section-head"><div><h2>My Digital Wardrobe</h2><p>Upload and organize your clothes.</p></div></div>
+  <div class="upload-card">
+   <div class="upload-icon">＋</div><h3>Add clothing photos</h3>
+   <p>Select one photo or multiple photos from your phone gallery.</p>
+   <label class="primary upload-button" for="photoPicker">Choose photos</label>
+   <input id="photoPicker" type="file" accept="image/*" multiple>
+   <p class="hint">Tip: Choose clear photos with one clothing item per image.</p>
+  </div>
+  <div id="reviewPanel" class="review-panel hidden">
+   <div class="section-head"><h3>Review your photos</h3><button id="cancelReview" class="text-button">Cancel</button></div>
+   <div id="reviewGrid" class="grid"></div>
+   <button id="savePhotos" class="primary full">Add to my wardrobe</button>
+  </div>
+  <div class="filters" id="filters">
+   <button class="filter active" data-filter="All">All</button>
+   <button class="filter" data-filter="Shirts">Shirts</button>
+   <button class="filter" data-filter="Pants">Pants</button>
+   <button class="filter" data-filter="Shoes">Shoes</button>
+   <button class="filter" data-filter="Jackets">Jackets</button>
+   <button class="filter" data-filter="Accessories">Accessories</button>
+  </div>
+  <div id="wardrobeGrid" class="grid"></div>
+  <div id="emptyState" class="empty"><div>👔</div><h3>Your wardrobe is waiting</h3><p>Add your first clothing photo to get started.</p></div>
+ </section>
+ <section id="outfits" class="view hidden">
+  <h2>AI Outfit Generator</h2><p class="sub">Create outfit ideas using your saved wardrobe.</p>
+  <div class="panel">
+   <label>Occasion<select id="occasion"><option>Everyday Casual</option><option>Smart Casual</option><option>Formal</option><option>Party / Evening</option><option>Streetwear</option></select></label>
+   <label>Style<select id="style"><option>Balanced and versatile</option><option>Minimalist</option><option>Classic</option><option>Bold and modern</option></select></label>
+   <button id="generate" class="primary full">✦ Generate outfit ideas</button>
+   <p class="hint">This first version creates basic combinations from your saved items. AI-powered visual analysis will be added in a later release.</p>
+  </div>
+  <div id="outfitResults"></div>
+ </section>
+ <section id="profile" class="view hidden">
+  <h2>My Style Profile</h2>
+  <div class="panel">
+   <label>Your name<input id="userName" placeholder="Enter your name"></label>
+   <label>Preferred clothing size<input id="userSize" placeholder="e.g. Medium or Large"></label>
+   <label>Preferred style<select id="userStyle"><option>Casual</option><option>Smart Casual</option><option>Formal</option><option>Streetwear</option><option>Minimalist</option></select></label>
+   <button id="saveProfile" class="primary full">Save profile</button>
+  </div>
+  <div class="panel"><h3>Virtual try-on</h3><p class="sub">Personal photo upload will be connected to the virtual try-on feature in a future version.</p><label class="primary upload-button" for="selfiePicker">Choose my photo</label><input id="selfiePicker" type="file" accept="image/*"><img id="selfiePreview" class="selfie hidden" alt="Your selected profile photo"></div>
+ </section>
+</main>
+<footer>KIYA PEHNAY · YOUR PERSONAL FASHION STUDIO</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
